@@ -91,7 +91,7 @@ def main():
 
     # ---- orders ----
     orders = []
-    for i in range(1, 61):
+    for i in range(1, 26):
         depot = rng.choice(depots)
         plat, plon = jitter(rng, *DEPOTS[depot], km=25)
         far = rng.random() < 0.15
@@ -106,10 +106,10 @@ def main():
                        plat, plon, dlat, dlon, weight, volume,
                        temp, hazmat, priority])
     # awkward cases (kept at the end so IDs stay stable)
-    orders.append(["O0061", "Customer 03", 28.61, 77.21, 28.70, 77.10, 9000, 30.0, "false", "false", "standard"])  # too heavy for any truck
-    orders.append(["O0062", "Customer 07", 19.07, 72.88, 19.20, 72.90, 500, 2.0, "true", "true", "express"])        # reefer AND hazmat
-    orders.append(["O0063", "Customer 11", 12.97, 77.59, 12.99, 77.60, 0, 0.0, "false", "false", "standard"])       # zero weight, invalid
-    orders.append(["O0064", "Customer 11", 17.39, 78.49, 28.61, 77.21, 300, 1.5, "false", "false", "standard"])     # ~1,250 km trip
+    orders.append(["O0026", "Customer 03", 28.61, 77.21, 28.70, 77.10, 9000, 30.0, "false", "false", "standard"])  # too heavy for any truck
+    orders.append(["O0027", "Customer 07", 19.07, 72.88, 19.20, 72.90, 500, 2.0, "true", "true", "express"])        # reefer AND hazmat
+    orders.append(["O0028", "Customer 11", 12.97, 77.59, 12.99, 77.60, 0, 0.0, "false", "false", "standard"])       # zero weight, invalid
+    orders.append(["O0029", "Customer 11", 17.39, 78.49, 28.61, 77.21, 300, 1.5, "false", "false", "standard"])     # ~1,250 km trip
     orders.append(["O0001", "Customer 01", 28.61, 77.21, 28.70, 77.10, 300, 1.5, "false", "false", "standard"])     # duplicate order id
     write("orders.csv",
           ["order_id", "customer", "pickup_lat", "pickup_lon", "drop_lat", "drop_lon",
